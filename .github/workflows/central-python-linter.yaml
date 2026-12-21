@@ -1,0 +1,63 @@
+name: Central Python Auto Linter
+
+on:
+  repository_dispatch:
+    types: [python_changed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lint-${{ github.event.client_payload.repository }}-${{ github.event.client_payload.ref }}
+  cancel-in-progress: false
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Validate Target Repository
+        env:
+          TARGET_REPO: ${{ github.event.client_payload.repository }}
+          TARGET_REF: ${{ github.event.client_payload.ref }}
+        run: |
+          if [[ ! "$TARGET_REPO" =~ ^mohammadfaizan47/[a-zA-Z0-9._-]+$ ]]; then
+            echo "Invalid target repository"
+            exit 1
+          fi
+
+          if [[ ! "$TARGET_REF" =~ ^refs/heads/[A-Za-z0-9._/-]+$ ]]; then
+            echo "Invalid target branch"
+            exit 1
+          fi
+
+      - name: Checkout Target Repository
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.client_payload.repository }}
+          ref: ${{ github.event.client_payload.ref }}
+          token: ${{ secrets.TARGET_REPO_TOKEN }}
+          path: target
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Ruff
+        run: pip install ruff
+
+      - name: Automatically Fix Python Code
+        working-directory: target
+        run: ruff check --fix .
+
+      - name: Format Python Code
+        working-directory: target
+        run: ruff format .
+
+      - name: Commit and Push Updates
+        uses: stefanzweifel/git-auto-commit-action@v6
+        with:
+          repository: target
+          commit_message: "style: central automated Python linting [skip ci]"
+          file_pattern: '*.py **/*.py'
