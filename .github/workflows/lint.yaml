@@ -2,11 +2,18 @@ name: Auto Linter
 
 on:
   push:
+    branches:
+      - main
     paths:
       - "**.py"
+
   pull_request:
+    branches:
+      - main
     paths:
       - "**.py"
+
+  workflow_dispatch:
 
 jobs:
   code:
@@ -24,5 +31,5 @@ jobs:
       - name: Install the linter
         run: pip install ruff
 
-      - name: Run Ruff Linter
+      - name: Run Ruff
         run: ruff check .
