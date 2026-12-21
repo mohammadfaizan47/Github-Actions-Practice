@@ -2,10 +2,6 @@ name: Auto Linter
 
 on:
   push:
-    branches:
-      - main
-    paths:
-      - "**.py"
 
 jobs:
   code:
@@ -20,7 +16,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install the linter
+      - name: Install Ruff
         run: pip install ruff
 
       - name: Run Ruff
