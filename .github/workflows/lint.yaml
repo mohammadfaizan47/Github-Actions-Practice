@@ -1,24 +1,40 @@
-name: Auto Linter
+name: Automated Python Linter
 
 on:
   push:
+    branches:
+      - main
     paths:
-      - '**.py'
       - '**/*.py'
+      - '*.py'
+
+permissions:
+  contents: write
 
 jobs:
   lint:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: Install Ruff
         run: pip install ruff
 
-      - name: Run Ruff
-        run: ruff check .
+      - name: Automatically Fix Linting
+        run: ruff check --fix .
+
+      - name: Automatically Format Code
+        run: ruff format .
+
+      - name: Commit and Push Changes
+        uses: stefanzweifel/git-auto-commit-action@v6
+        with:
+          commit_message: "style: automated Python lint fixes"
+          file_pattern: '*.py **/*.py'
