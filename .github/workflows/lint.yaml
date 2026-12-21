@@ -1,11 +1,11 @@
+
 name: Auto Linter
 
 on:
   push:
-    branches:
-      - main
     paths:
-      - '**.py'
+      - '*.py'
+      - '**/*.py'
 
 jobs:
   code:
@@ -23,5 +23,5 @@ jobs:
       - name: Install Ruff
         run: pip install ruff
 
-      - name: Run Python Linter
+      - name: Run Ruff
         run: ruff check .
