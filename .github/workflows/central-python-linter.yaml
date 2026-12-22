@@ -60,4 +60,3 @@ jobs:
         with:
           repository: target
           commit_message: "style: central automated Python linting [skip ci]"
-          file_pattern: '*.py **/*.py'
