@@ -49,7 +49,7 @@ jobs:
 
       - name: Automatically Fix Python Code
         working-directory: target
-        run: ruff check --fix .
+        run: ruff check --fix --unsafe-fixes .
 
       - name: Format Python Code
         working-directory: target
