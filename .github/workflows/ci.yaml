@@ -3,7 +3,7 @@ name: CI
 
 on:
   push:
-    branch: [main]
+    branches: [main]
 
 jobs:
   build-and-push:
@@ -20,6 +20,8 @@ jobs:
 
       - name: Docker Build and Push
         uses: docker/build-push-action@v7
-        with: 
+        with:
+          context: .
+          file: ./Dockerfile
           push: true
           tags: ${{ vars.DOCKERHUB_USERNAME }}/github-action-practice-fe-main:latest
