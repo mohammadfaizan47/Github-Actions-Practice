@@ -3,7 +3,7 @@ name: CI
 
 on:
   push:
-  branch: [main]
+  branch: [master]
 
 jobs:
   build-and-push:
